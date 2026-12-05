@@ -1,0 +1,76 @@
+# `npm run mongo:up`  -> only MongoDB (run the services locally with npm run dev:all)
+# `npm run docker:up` -> MongoDB + all services in containers
+x-service-env: &service-env
+  NODE_ENV: production
+  LOG_LEVEL: info
+  LOG_PRETTY: "false"
+  MONGODB_HOST: mongodb
+  MONGODB_PORT: "27017"
+  MONGODB_USERNAME: streambox
+  MONGODB_PASSWORD: streambox-dev-password
+  MONGODB_AUTHENTICATION_DATABASE: admin
+  STREAMBOX_AUTH_ENABLED: "true"
+  STREAMBOX_AUTH_USERNAME: user
+  STREAMBOX_AUTH_PASSWORD: password
+  DISCOVERY_ENABLED: "true"
+  DISCOVERY_SERVER_URL: http://discovery-server:8761
+
+services:
+  mongodb:
+    image: mongo:8.0
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: streambox
+      MONGO_INITDB_ROOT_PASSWORD: streambox-dev-password
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "-u", "streambox", "-p", "streambox-dev-password", "--authenticationDatabase", "admin", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  discovery-server:
+    build: { context: ., args: { SERVICE: discovery-server } }
+    ports: ["8761:8761"]
+    environment:
+      NODE_ENV: production
+      LOG_PRETTY: "false"
+
+  user-service:
+    build: { context: ., args: { SERVICE: user-service } }
+    ports: ["8080:8080"]
+    depends_on:
+      mongodb: { condition: service_healthy }
+      discovery-server: { condition: service_started }
+    environment:
+      <<: *service-env
+      SERVICE_HOST: user-service
+
+  subscription-service:
+    build: { context: ., args: { SERVICE: subscription-service } }
+    ports: ["8081:8081"]
+    depends_on:
+      mongodb: { condition: service_healthy }
+      discovery-server: { condition: service_started }
+    environment:
+      <<: *service-env
+      SERVICE_HOST: subscription-service
+      USER_SERVICE_URL: http://user-service
+
+  api-gateway:
+    build: { context: ., args: { SERVICE: api-gateway } }
+    ports: ["9000:9000"]
+    depends_on:
+      - discovery-server
+      - user-service
+      - subscription-service
+    environment:
+      <<: *service-env
+      SERVICE_HOST: api-gateway
+      GATEWAY_FALLBACK_TARGETS: '{"user-service":"http://user-service:8080","subscription":"http://subscription-service:8081"}'
+
+volumes:
+  mongodb-data:

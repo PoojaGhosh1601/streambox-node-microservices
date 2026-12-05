@@ -1,0 +1,44 @@
+{
+  "name": "streambox-node-microservices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StreamBox microservices on Node.js, Express and TypeScript (npm workspaces monorepo)",
+  "workspaces": [
+    "packages/*",
+    "services/*"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "build:watch": "tsc -b -w",
+    "clean": "tsc -b --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "mongo:up": "docker compose up -d mongodb",
+    "mongo:down": "docker compose stop mongodb",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "dev:all": "npm run build && concurrently -k -n discovery,user,subscription,gateway -c blue,green,magenta,yellow \"npm run dev -w @streambox/discovery-server\" \"npm run dev -w @streambox/user-service\" \"npm run dev -w @streambox/subscription-service\" \"npm run dev -w @streambox/api-gateway\"",
+    "start:all": "npm run build && concurrently -k -n discovery,user,subscription,gateway -c blue,green,magenta,yellow \"npm run start -w @streambox/discovery-server\" \"npm run start -w @streambox/user-service\" \"npm run start -w @streambox/subscription-service\" \"npm run start -w @streambox/api-gateway\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/supertest": "^6.0.2",
+    "@types/swagger-ui-express": "^4.1.7",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "pino-pretty": "^13.0.0",
+    "prettier": "^3.4.2",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^3.2.0"
+  }
+}

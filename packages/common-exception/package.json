@@ -1,0 +1,16 @@
+{
+  "name": "@streambox/common-exception",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@streambox/common-correlation": "^1.0.0",
+    "@streambox/common-logging": "^1.0.0",
+    "express": "^5.1.0",
+    "zod": "^3.25.0"
+  }
+}

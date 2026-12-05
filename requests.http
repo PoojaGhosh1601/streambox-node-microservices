@@ -1,0 +1,75 @@
+### VS Code "REST Client" / IntelliJ HTTP requests. Direct = services, gateway = port 9000.
+@user = http://localhost:8080
+@subs = http://localhost:8081
+@gateway = http://localhost:9000
+@auth = Basic dXNlcjpwYXNzd29yZA==
+
+### Create a user (through the gateway)
+POST {{gateway}}/api/v1/users
+Authorization: {{auth}}
+Content-Type: application/json
+
+{ "name": "Ada Lovelace", "email": "ada@example.com" }
+
+### Get user by email  (copy the userId from the response above)
+GET {{gateway}}/api/v1/users?email=ada@example.com
+Authorization: {{auth}}
+
+### HATEOAS resource
+GET {{gateway}}/api/v1/user-resources/PUT_USER_ID_HERE
+Authorization: {{auth}}
+
+### Versioning: query / header / media type / semantic
+GET {{user}}/api/versioned/users/PUT_USER_ID_HERE?version=2
+Authorization: {{auth}}
+
+###
+GET {{user}}/api/versioned/users/PUT_USER_ID_HERE/by-header
+Authorization: {{auth}}
+X-API-VERSION: 1
+
+###
+GET {{user}}/api/versioned/users/PUT_USER_ID_HERE/by-media-type
+Authorization: {{auth}}
+Accept: application/vnd.streambox.user-v2+json
+
+###
+GET {{user}}/api/users/PUT_USER_ID_HERE?version=1.0.0
+Authorization: {{auth}}
+
+### Localized greeting
+GET {{user}}/hello-world-internationalized
+Authorization: {{auth}}
+Accept-Language: fr
+
+### Create a subscription (calls the user service with retry / circuit breaker)
+POST {{gateway}}/api/v1/subscriptions
+Authorization: {{auth}}
+Content-Type: application/json
+
+{ "userId": "PUT_USER_ID_HERE", "plan": "MONTHLY" }
+
+### Subscription views
+GET {{subs}}/api/v1/subscriptions/PUT_SUBSCRIPTION_ID_HERE/representation/summary
+Authorization: {{auth}}
+
+###
+GET {{subs}}/api/v1/subscriptions/PUT_SUBSCRIPTION_ID_HERE/representation/details
+Authorization: {{auth}}
+
+###
+PATCH {{subs}}/api/v1/subscriptions/PUT_SUBSCRIPTION_ID_HERE/cancel
+Authorization: {{auth}}
+
+### Platform endpoints
+GET http://localhost:8761/registry/apps
+
+###
+GET {{user}}/actuator/health
+
+###
+GET {{subs}}/actuator/metrics
+Authorization: {{auth}}
+
+###
+GET {{gateway}}/gateway/routes

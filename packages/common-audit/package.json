@@ -1,0 +1,15 @@
+{
+  "name": "@streambox/common-audit",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@streambox/common-exception": "^1.0.0",
+    "@streambox/common-logging": "^1.0.0",
+    "mongoose": "^8.9.0"
+  }
+}

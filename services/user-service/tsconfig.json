@@ -1,0 +1,48 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "references": [
+    {
+      "path": "../../packages/common-web"
+    },
+    {
+      "path": "../../packages/common-config"
+    },
+    {
+      "path": "../../packages/common-logging"
+    },
+    {
+      "path": "../../packages/common-util"
+    },
+    {
+      "path": "../../packages/common-correlation"
+    },
+    {
+      "path": "../../packages/common-exception"
+    },
+    {
+      "path": "../../packages/common-security"
+    },
+    {
+      "path": "../../packages/common-actuator"
+    },
+    {
+      "path": "../../packages/common-swagger"
+    },
+    {
+      "path": "../../packages/common-discovery"
+    },
+    {
+      "path": "../../packages/common-mongodb"
+    },
+    {
+      "path": "../../packages/common-audit"
+    }
+  ]
+}

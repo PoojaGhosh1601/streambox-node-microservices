@@ -1,0 +1,29 @@
+{
+  "name": "@streambox/subscription-service",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@streambox/common-actuator": "^1.0.0",
+    "@streambox/common-audit": "^1.0.0",
+    "@streambox/common-config": "^1.0.0",
+    "@streambox/common-correlation": "^1.0.0",
+    "@streambox/common-discovery": "^1.0.0",
+    "@streambox/common-exception": "^1.0.0",
+    "@streambox/common-logging": "^1.0.0",
+    "@streambox/common-mongodb": "^1.0.0",
+    "@streambox/common-resilience": "^1.0.0",
+    "@streambox/common-security": "^1.0.0",
+    "@streambox/common-swagger": "^1.0.0",
+    "@streambox/common-util": "^1.0.0",
+    "@streambox/common-web": "^1.0.0",
+    "express": "^5.1.0",
+    "mongoose": "^8.9.0",
+    "zod": "^3.25.0"
+  }
+}
